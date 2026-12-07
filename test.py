@@ -2,9 +2,8 @@
 
 Loads a trained generator from --checkpoints_dir/--name and writes, for each of the first --num_test
 test patches, the H&E input (real_A), the virtual aggrecan image (fake_B) and the real aggrecan patch
-(real_B) under --results_dir/<phase>_<epoch>/images/, with an HTML index. It computes no metric: the
-per-fold commands in scripts/ run postprocess/reconstruct_noa.py, pytorch_fid and
-postprocess/signal_ratio.py on these folders (INFERENCE.md).
+(real_B) under --results_dir/<phase>_<epoch>/images/, with an HTML index. It computes no metric
+(docs/INFERENCE.md).
 
 Example (fold 1 of the main model; scripts/TEST_VirtualPNN_AV6_Fold1.sh is the verbatim command):
     python test.py --dataroot <fold dir with testA/ and testB/> --name VirtualPNN_AV6_Fold1 \

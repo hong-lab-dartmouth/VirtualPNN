@@ -11,10 +11,10 @@ fine-tuned from AI-FFPE's published weights, placed in that checkout as `checkpo
 |---|---|
 | `runtrain_{AIFFPE,CUT,CycleGAN}_Fold{1..5}.sh` | training, 20 + 20 epochs, batch size 8, base learning rate 2e-4, on `cv_splits/fold_k` |
 | `TEST_{AIFFPE,CUT,CycleGAN}_Fold{1..5}.sh` | inference on the fold's PNN test cores and on its vessel-only cores, stitching, FID and the vessel signal (some steps are commented out where the outputs already existed when the file was last run) |
-| `TEST_{AIFFPE,CUT,CycleGAN}_tm_inference.sh` | inference on the tumour negative-control cores, all five folds |
+| `TEST_{AIFFPE,CUT,CycleGAN}_tm_inference.sh` | inference on the tumor negative-control cores, all five folds |
 
-`--dataroot ../PNN_finetune/...` is the authors' layout; substitute your own. `../reconstruct_noa.py`
-and `../vessel_signal.py` are this repository's `postprocess/reconstruct_noa.py` and
-`postprocess/signal_ratio.py`. Each run's options are recorded in its `train_opt.txt`
+`--dataroot ../PNN_finetune/...` is the authors' layout; substitute your own. The stitching and
+signal steps the test scripts call (`../reconstruct_noa.py`, `../vessel_signal.py`) belong to the
+study's analysis and are not part of this repository. Each run's options are recorded in its `train_opt.txt`
 (`../train_opt/`); every option of these 15 training scripts equals that record. The two VirtualPNN models' commands are one folder
 up, in `scripts/`.

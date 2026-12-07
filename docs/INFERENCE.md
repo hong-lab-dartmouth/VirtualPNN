@@ -1,6 +1,6 @@
 # Inference: regenerate the model outputs from H&E
 
-Run this once per model x fold, then compute metrics as below. With the released weights the
+Run this once per model and fold. With the released weights the
 outputs are deterministic (`--eval`, `--no_flip`, batch size 1).
 
 ## 1. Get the weights
@@ -27,7 +27,7 @@ direction), so the archive holds both and `fetch_weights.sh` writes them as `lat
 `--dataroot` is reproduced as the authors ran it and points at their cross-validation splits;
 substitute your own directory in the CUT layout (`testA/` H&E, `testB/` aggrecan). `--num_test`
 is the size of that fold's test split; set it to your own count. To run on images that have no
-paired aggrecan channel, use `infer.py` instead; see the README.
+paired aggrecan channel, use `infer.py` instead; see the [README](../README.md).
 ```
 RDIR=results/VirtualPNN_AV6_Fold1
 python test.py \
@@ -37,29 +37,14 @@ python test.py \
   --load_size 256 --crop_size 256 --batch_size 1 --num_test 2005 --results_dir $RDIR
 ```
 Baselines and the ablation use the same call with their `--name`/`--model` from the table
-(CycleGAN: `--model cycle_gan`). `../reconstruct_noa.py` and `../vessel_signal.py` in the TEST scripts are
-`postprocess/reconstruct_noa.py` and `postprocess/signal_ratio.py` of this repository.
+(CycleGAN: `--model cycle_gan`). The scripts in `scripts/` are reproduced as they were run. After
+`test.py` they call stitching and signal steps (`../reconstruct_noa.py`, `../vessel_signal.py`) that
+belong to the study's analysis and are not part of this repository; the analysis scripts are
+available from the corresponding authors on request.
 
-## 3. Post-process into cores and metrics
+## 3. FID
 ```
-# stitch 256px patches into 1536px cores
-python postprocess/reconstruct_noa.py \
-  --patch_dir $RDIR/test_latest/images/fake_B \
-  --output_dir $RDIR/test_latest/images/reconstructed --patch_size 256 --image_size 1536
-
-# FID (Figure 3)
 python -m pytorch_fid $RDIR/test_latest/images/fake_B $RDIR/test_latest/images/real_B
-
-# signal_ratio: the stained-pixel fraction inside a circular tissue mask. One script serves
-# both the vessel and the tumor cores; point --patch_folder at the reconstructed set you want.
-#
-# vessel (Figure 4A): run test.py on the fold's /vessel split first, then:
-python postprocess/signal_ratio.py \
-  --patch_folder $RDIR/test_latest/images/reconstructed_vessel --out_file $RDIR/vessel_signals.txt
-
-# tumor negative controls (supplementary figure): the same script over the reconstructed tumor cores
-python postprocess/signal_ratio.py \
-  --patch_folder $RDIR/test_latest/images/reconstructed_tumor --out_file $RDIR/tumor_signals.txt
 ```
 
 ## 4. Your own H&E

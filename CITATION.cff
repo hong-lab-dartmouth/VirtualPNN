@@ -33,7 +33,7 @@ keywords:
   - neuropathology
 preferred-citation:
   type: article
-  title: "Unpaired generative virtual aggrecan staining of perineuronal nets from hematoxylin and eosin-stained sections of human brain"
+  title: "Inferring perineuronal nets from H&E-stained human brain: same-section evaluation of unpaired virtual staining and a supervised classifier"
   journal: "Acta Neuropathologica Communications"
   authors:
     - family-names: Natarajan

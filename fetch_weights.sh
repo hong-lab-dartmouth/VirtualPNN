@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download the trained weights (one zip archive), verify the archive and every file in it against
 # WEIGHTS_MANIFEST.csv, and lay the files out under weights/ where test.py and infer.py look for them
-# (see INFERENCE.md).
+# (see docs/INFERENCE.md).
 #
 #   ./fetch_weights.sh                                # download from WEIGHTS_ZIP_URL below
 #   ./fetch_weights.sh path/to/VirtualPNN_weights_v1.0.zip   # use a copy you already downloaded

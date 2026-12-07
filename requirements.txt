@@ -8,7 +8,6 @@ torch>=1.7           # 2.1.0
 torchvision>=0.8     # 0.16.0
 numpy                # 1.26.4. With PyTorch older than 2.3, keep numpy<2.
 Pillow               # 11.0.0
-opencv-python        # 4.8.1   cv2, used in dataset + post-processing
 packaging
 dominate             # 2.9.1   HTML result pages
 
@@ -17,8 +16,6 @@ dominate             # 2.9.1   HTML result pages
 #                    # scripts/ passes --display_id -1. Its sdist needs setuptools<81
 #                    # (pkg_resources) to build: pip install 'setuptools<81' visdom
 #   apex             # NVIDIA mixed precision; code falls back if absent
-
-# Post-processing (patch stitching, signal metric) needs nothing beyond numpy, Pillow and opencv-python above.
 
 # Running the tests additionally needs:
 #   pytest

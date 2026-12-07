@@ -19,7 +19,6 @@ dependencies:
   - numpy
   - pillow
   - scipy
-  - opencv
   - packaging
   - pip
   - pip:

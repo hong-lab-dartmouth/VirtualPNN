@@ -1,7 +1,7 @@
 # Training
 
 Five-fold cross-validation, five models. The exact per-fold VirtualPNN commands are in
-[`scripts/`](scripts/); this file gives the settings and the parts that differ between models.
+[`scripts/`](../scripts/); this file gives the settings and the parts that differ between models.
 
 ## Data
 
@@ -41,7 +41,7 @@ python train.py \
 ```
   --vessel_patch_ratio 0 --lambda_anti_vessel 0
 ```
-VirtualPNN-P is therefore **not** a one-factor ablation of VirtualPNN-P+AV. Besides the
+VirtualPNN-P is therefore not a one-factor ablation of VirtualPNN-P+AV. Besides the
 anti-vessel term, the two differ in their training data and length: VirtualPNN-P trains on
 `cv_splits/` without the vessel sampler, so its dataset length (the larger of `trainA` and
 `trainB`) is shorter and it takes 2.9-4.0 times fewer generator steps per run (mean 3.5 times),
@@ -51,7 +51,7 @@ objective, the vessel sampler and the length of the schedule. The figures come f
 the runs' own `train_opt.txt` (copied to `scripts/train_opt/`), `loss_log.txt` and fold directories.
 
 ## Baselines (per fold k)
-Verbatim in [`scripts/baselines/`](scripts/baselines/). They were run in a checkout of the public
+Verbatim in [`scripts/baselines/`](../scripts/baselines/). They were run in a checkout of the public
 AI-FFPE code, where the model class is `--model cut` (the class this repository calls `virtualpnn`),
 and each fine-tuned from AI-FFPE's published weights (`--continue_train --pretrained_name
 aiffpe_weights --epoch 5`). The same folds as VirtualPNN-P (`cv_splits/fold_k`), `netG resnet_9blocks`:
@@ -66,7 +66,7 @@ VirtualPNN models set `--lr_G 0.00005 --lr_D 0.00002` instead.
 
 The full option record of every run, the two VirtualPNN models and the baselines, is the
 `train_opt.txt` that `train.py` wrote at launch, copied verbatim to
-[`scripts/train_opt/`](scripts/train_opt/). Those files record the training
+[`scripts/train_opt/`](../scripts/train_opt/). Those files record the training
 configuration. They were written before the model class was renamed and therefore record
 `model: cut` (CycleGAN: `cycle_gan`); `cut` is the class now selected by `--model virtualpnn`.
 
